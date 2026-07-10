@@ -1,0 +1,38 @@
+{
+  "id": "skeleton-fork-three",
+  "battleId": "b1-1",
+  "width": 24,
+  "height": 14,
+  "chunks": [
+    { "id": "spawn", "type": "spawn_corridor", "length": 4 },
+    { "id": "fork1", "type": "fork_decoy", "branches": 3, "labels": ["A_wide", "B_chalk3", "C_narrow"] },
+    { "id": "mid", "type": "corridor", "length": 3 },
+    { "id": "fork2", "type": "fork_three", "branches": 3, "labels": ["C1_mine", "C2_code", "C3_soldier"] },
+    { "id": "code_room", "type": "code_door", "fragments": 3 },
+    { "id": "rain", "type": "rain_corridor", "length": 5, "unstable": true },
+    { "id": "exit", "type": "hatch_exit" }
+  ],
+  "randomize": {
+    "fork1_correct": ["B_chalk3"],
+    "fork1_decoy_artillery": ["A_wide"],
+    "fork2_correct": ["C2_code"],
+    "fork2_mine": ["C1_mine"],
+    "fork2_soldier": ["C3_soldier"],
+    "permutation": ["fork1_correct", "fork1_decoy_artillery", "fork2_correct"]
+  },
+  "markings": {
+    "correct": "chalk_3",
+    "decoy": "chalk_2",
+    "mine_hint": "wood_rot",
+    "crawl": "scratch_low"
+  },
+  "code_solution": {
+    "fragments": ["nail_2", "chalk_II", "knock_2"],
+    "answer": "212"
+  },
+  "oracle": {
+    "highlightsFork": "fork2",
+    "lanDrawsMarking": "chalk_3",
+    "durationSec": 7
+  }
+}

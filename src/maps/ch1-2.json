@@ -1,0 +1,52 @@
+{
+  "id": "ch1-2",
+  "name": "Tiếng Còi Xe Tăng",
+  "chapter": 1,
+  "mission": 2,
+  "width": 20,
+  "height": 8,
+  "tileSize": 32,
+  "heightLevel": 1,
+  "cameraHint": "escort_corridor",
+  "realWorldRef": "Dẫn dân làng vào hầm khi càn quét",
+  "skipTutorial": true,
+  "timeLimit": 120,
+  "sweep": {
+    "firstDelaySec": 12,
+    "intervalSec": 20,
+    "durationSec": 6
+  },
+  "tiles": [
+    ["WALL","WALL","WALL","WALL","WALL","WALL","WALL","WALL","WALL","WALL","WALL","WALL","WALL","WALL","WALL","WALL","WALL","WALL","WALL","WALL"],
+    ["WALL","SURFACE","SURFACE","SURFACE","SURFACE","SURFACE","SURFACE","SURFACE","SURFACE","SURFACE","SURFACE","SURFACE","SURFACE","SURFACE","SURFACE","SURFACE","SURFACE","SURFACE","SURFACE","WALL"],
+    ["WALL","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","WALL"],
+    ["WALL","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","WALL"],
+    ["WALL","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","INTERACT","FLOOR","FLOOR","WALL"],
+    ["WALL","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","WALL"],
+    ["WALL","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","FLOOR","WALL"],
+    ["WALL","WALL","WALL","WALL","WALL","WALL","WALL","WALL","WALL","WALL","WALL","WALL","WALL","WALL","WALL","WALL","WALL","WALL","WALL","WALL"]
+  ],
+  "spawn": { "x": 2, "y": 4 },
+  "exit": { "x": 16, "y": 4 },
+  "objects": [
+    {
+      "id": "lan",
+      "type": "escort_npc",
+      "x": 6,
+      "y": 4,
+      "properties": { "label": "Bé Lan", "name": "Bé Lan" }
+    },
+    {
+      "id": "tunnel-exit",
+      "type": "exit",
+      "x": 16,
+      "y": 4,
+      "properties": { "label": "Cửa hầm" }
+    }
+  ],
+  "objective": {
+    "type": "escort",
+    "target": 1,
+    "description": "Gặp Bé Lan (E) → đưa vào hầm an toàn khi càn quét"
+  }
+}

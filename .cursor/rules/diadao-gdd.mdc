@@ -1,0 +1,212 @@
+---
+description: GDD & kịch bản game 2D H5 "Địa Đạo" — kim chỉ nam thiết kế, nội dung và code
+alwaysApply: true
+---
+
+# ĐỊA ĐẠO (diadao) — Game Design Document v1.0
+
+> Browser minigame 2D top-down · Phaser 3 + TypeScript · Giáo dục + giải trí  
+> Pillars: **Dễ chơi · Khó thắng · Kịch tính · Tôn trọng lịch sử (có hư cấu gameplay)**
+
+Tham chiếu lịch sử: `LICH_SU_CU_CHI.md`  
+Disclaimer in-game: *"Lấy cảm hứng từ lịch sử địa đạo Củ Chi, có yếu tố hư cấu phục vụ trải nghiệm."*
+
+---
+
+## 1. Tầm nhìn sản phẩm
+
+### Elevator pitch
+Người chơi là **du kích trẻ** (nhân vật hư cấu) trong mạng địa đạo Củ Chi: khám phá hầm tối, quản lý tiếng ồn và sinh tồn, đặt bẫy, né càn quét, hoàn thành nhiệm vụ then chốt — **thắng bằng trí tuệ, không bằng súng**.
+
+### Design pillars (bắt buộc mọi feature phải pass)
+
+| Pillar | Nghĩa | Test |
+|--------|-------|------|
+| **Claustrophobia** | Chật, tối, áp lực | Player thường xuyên cảm thấy "ngột" |
+| **Information is power** | Scout trước, hành động sau | Thắng khi biết map, thua khi lao vào |
+| **Asymmetric combat** | Địch mạnh hơn trực diện | Combat luôn là phương án cuối |
+| **Easy input, hard mastery** | 1 tay chơi được | 3 sao / no-detect cần nhiều lần chơi |
+| **Teach without lecturing** | Lore qua gameplay | Fact card ≤ 30s, không pause dài |
+
+### Không làm
+- FPS arcade giết hết map
+- Open world 250km
+- Nhân vật lịch sử có tên thật với hành vi hư cấu
+- Gore / glorify bạo lực
+
+---
+
+## 2. Đối tượng & session
+
+| Nhóm | Nhu cầu |
+|------|---------|
+| Học sinh THCS–THPT | 10–15 phút/buổi, vui, có "wow" |
+| Giáo viên | Ổn định web, có fact, không cài app |
+| Casual gamer | Roguelite replay |
+
+**Session mục tiêu:** 8–15 phút / màn · 45–60 phút / chapter  
+**Platform:** H5 desktop + tablet (touch) · ưu tiên 1280×720
+
+---
+
+## 3. Core loop
+
+```
+VÀO MÀN → KHÁM PHÁ (fog) → THU THẬP THÔNG TIN → LÊN KẾ HOẠCH
+    → HÀNH ĐỘNG (ẩn / bẫy / nhiệm vụ) → ÁP LỰC (càn quét / tunnel rat)
+    → QUYẾT ĐỊNH (rút lui / chịu đánh / hoàn thành) → CHẤM ĐIỂM + FACT CARD
+```
+
+**Fail state phổ biến:** lộ tiếng → bị truy → hầm sập / thương / mất nhiệm vụ  
+**Win state:** hoàn thành objective + sống + (tuỳ chế độ) không bị phát hiện
+
+---
+
+## 4. Điều khiển (H5)
+
+| Input | Desktop | Mobile |
+|-------|---------|--------|
+| Di chuyển | WASD / Arrow | Virtual stick |
+| Tư thế | Shift (đứng/cúi/bò) | Nút toggle |
+| Tương tác | E / Space | Nút action |
+| Bẫy / đặt | Q | Nút bẫy |
+| Bản đồ tay | Tab (đã khám phá) | Nút map |
+| Pause | Esc | Nút menu |
+
+**3 tư thế:**
+- **Đứng** — nhanh (+noise), không vào cửa hẹp
+- **Cúi** — cân bằng
+- **Bò** — chậm (-noise), qua cửa hẹp / hố ẩn
+
+---
+
+## 5. Hệ thống gameplay
+
+### 5.1 Noise Meter (0–100)
+| Hành động | Noise |
+|-----------|-------|
+| Bò | +1/s |
+| Cúi đi | +3/s |
+| Chạy | +8/s |
+| Mở cửa gỗ | +25 instant |
+| Đặt bẫy | +10 |
+| Súng (nếu có) | +60 + alert radius |
+
+**Ngưỡng:** 40 = patrol nghi ngờ · 70 = điều tra · 90 = alert toàn khu
+
+### 5.2 Visibility & Light
+- Mặc định fog of war radius nhỏ quanh player
+- Đèn pin: +vision, +bị phát hiện nếu hướng địch
+- Bếp Hoàng Cầm: heal stamina, tăng smoke risk theo thời gian
+
+### 5.3 Stamina & Sinh tồn
+- **Stamina**: chạy / đào / kéo người thương
+- **Oxy** (chỉ màn sập hầm / khói): giảm khi ở khu bếp lâu hoặc sau bom
+
+### 5.4 Bẫy
+| Bẫy | Effect | Setup time |
+|-----|--------|------------|
+| Hố chông | Kill / slow elite | 2s |
+| Bẫy cửa | Damage + noise lure | 1s |
+| Mìn giả đất | AoE nhỏ | 3s |
+| Hầm giả | Dẫn địch vào dead end | 0 (map) |
+
+### 5.5 Combat (10% gameplay)
+- Cận chiến 1–2 hit kill player
+- Phục kích từ hố ẩn: bonus damage, không alert xa
+- Khuyến khích: **tránh > bẫy > phục kích > đối đầu**
+
+### 5.6 Scoring (3 sao)
+- ★ Hoàn thành nhiệm vụ
+- ★ Không chết
+- ★ Noise peak < 50 HOẶC zero kill (tuỳ mission type)
+
+---
+
+## 6. Cấu trúc map
+
+### Room template (1 khu = 12–18 phòng)
+- Tầng 1: vào / bẫy / hầm giả
+- Tầng 2: sinh hoạt, kho, bếp
+- Tầng 3: objective, chỉ huy
+
+### Tile types (code enum)
+`FLOOR` `WALL` `NARROW` `TRAP_PIT` `TRAP_SPIKE` `DOOR` `LADDER` `SURFACE` `INTERACT` `DIG_TARGET`
+
+Map format: `src/maps/*.json` — custom JSON, có field `heightLevel`, `cameraHint` cho port 3D sau.
+
+---
+
+## 7. Kịch bản STORY MODE (5 Chapter)
+
+### Nhân vật (hư cấu)
+- **Minh** — du kích 19 tuổi
+- **Cô Hạnh** — y tá hầm ngầm
+- **Anh Tư** — chỉ huy xã
+- **Bé Lan** — dân làng
+
+### CHƯƠNG 1 — "Hố Đất Đầu Tiên" (1948–1954)
+| Màn | Tên | Objective |
+|-----|-----|-----------|
+| 1-1 | Đêm Đào Hầm | Đào 3 ô hầm trước bình minh |
+| 1-2 | Tiếng Còi Xe Tăng | Dẫn Bé Lan vào hầm khi càn quét |
+| 1-3 | Thư Cất Giấu | Lấy thư, thoát qua cửa ngụy trang |
+
+### CHƯƠNG 2 — "Nối Đường" (1960–1965)
+Màn 2-1 đến 2-4: nối hầm, thông gió, bếp Hoàng Cầm, vận chuyển đạn.
+
+### CHƯƠNG 3 — "Chuột Hầm" (1966–1967)
+Stealth + tunnel rat + bẫy vòng.
+
+### CHƯƠNG 4 — "Mậu Thân" (1968)
+Time pressure, multi-objective, sập hầm.
+
+### CHƯƠNG 5 — "Còn Lại Sau Tiếng Bom" (1969–1975)
+Tái thiết, di tản, epilogue hòa bình.
+
+---
+
+## 8. Enemy design
+
+| Enemy | Counter |
+|-------|---------|
+| Patrol (surface) | Bò, tránh, hố ẩn |
+| Scout | Dẫn vào hầm giả |
+| Tunnel Rat | Bẫy cửa, phục kích |
+| Sweep wave | Rút lui T3 / exit |
+
+AI MVP: `IDLE → SUSPECT → INVESTIGATE → ALERT → RETURN`
+
+---
+
+## 9. Tech stack
+
+```
+Phaser 3 + TypeScript + Vite
+src/scenes      Boot, Menu, Game, Result
+src/entities    Player, Enemy, Trap
+src/systems     Noise, Fog, Stamina, Mission
+src/maps        chapter JSON
+src/data        facts.json, dialogue.json
+src/ui          HUD, FactCard
+```
+
+### MVP scope
+1. Sprint 1: Movement 3 tư thế + fog + ch1-1
+2. Sprint 2: Noise + patrol AI + win/fail
+3. Sprint 3: Trap + Ch1 full + fact card
+
+---
+
+## 10. Definition of Done (mỗi màn)
+
+- [ ] Objective rõ trong 10 giây đầu
+- [ ] Có ít nhất 2 đường tiếp cận (stealth / risk)
+- [ ] Fail có message giải thích
+- [ ] 1 fact card liên quan lịch sử
+- [ ] 60 FPS trên laptop iGPU
+- [ ] Chơi được touch
+
+---
+
+*GDD v1.0 — mọi PR gameplay phải align pillars §1.*

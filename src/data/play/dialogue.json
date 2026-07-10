@@ -1,0 +1,85 @@
+{
+  "play_intro": [
+    {
+      "id": "pi-1",
+      "speaker": "—",
+      "text": "Đây không phải bài giảng. Đây là một đêm trong hầm — hư cấo, căng, và không tha thứ lần thứ hai."
+    }
+  ],
+  "b0-maze": {
+    "briefing": [
+      { "id": "b0-b1", "speaker": "—", "text": "Tối. Hơi ẩm. Không biết hầm này dẫn đi đâu…" },
+      { "id": "b0-b2", "speaker": "—", "text": "Có tiếng gì rất xa — như nước chảy. Cứ đi. Nhớ đường đã qua." }
+    ],
+    "win": [
+      { "id": "b0-w1", "speaker": "—", "text": "Ánh sáng lạnh. Gió. Phía này có lẽ là bên kia." }
+    ]
+  },
+  "b1-1": {
+    "briefing": [
+      { "id": "b11-b1", "speaker": "Minh", "text": "Tiếng nổ cắt ngang hầm… Lan, em còn đó không?" },
+      { "id": "b11-b2", "speaker": "Bé Lan", "text": "Anh ơi… đừng đi cửa lớn. Cửa lớn tụi nó nhìn thấy." }
+    ],
+    "act1_fail_artillery": [
+      { "id": "b11-f1", "speaker": "—", "text": "Tiếng rền từ mặt đất. Hầm rung. Không phải sét — là pháo ngắm sẵn lối giả." }
+    ],
+    "oracle_start": [
+      { "id": "b11-o1", "speaker": "Bé Lan", "text": "Em chỉ một lần thôi. Nhìn kỹ — ba vạch là đường người mình." },
+      { "id": "b11-o2", "speaker": "Minh", "text": "Anh nhớ. Đi thôi." }
+    ],
+    "oracle_used": [
+      { "id": "b11-o3", "speaker": "Bé Lan", "text": "Em không chỉ lần nữa đâu anh… nhìn phấn trên tường." }
+    ],
+    "act3_code": [
+      { "id": "b11-c1", "speaker": "Anh Tư (vọng xa)", "text": "Ba mảnh — ghép lại trên cửa. Gõ sai đừng gõ lần ba." }
+    ],
+    "win": [
+      { "id": "b11-w1", "speaker": "Bé Lan", "text": "Vào rồi… chậm thôi, đóng nắp lại." },
+      { "id": "b11-w2", "speaker": "Minh", "text": "Đêm nay ta sống. Mai tính tiếp." }
+    ]
+  },
+  "b1-2": {
+    "briefing": [
+      { "id": "b12-b1", "speaker": "Minh", "text": "Hầm này quen rồi — nhưng mưa thấm, đất nới." },
+      { "id": "b12-b2", "speaker": "Bé Lan", "text": "Em nghe nước rỉ… mình phải đi nhanh hơn lần trước." }
+    ],
+    "rain_start": [
+      { "id": "b12-r1", "speaker": "—", "text": "Mưa trên mặt đất. Trong hầm, bụi đất rơi từng hạt." }
+    ],
+    "oracle_used": [
+      { "id": "b12-o1", "speaker": "Bé Lan", "text": "Em chỉ đoạn giữa thôi — đầu và cuối anh tự nhớ nhé." }
+    ],
+    "win": [
+      { "id": "b12-w1", "speaker": "Minh", "text": "Chìa đồng vặn được. Cửa sau — trước khi trần sập." }
+    ]
+  },
+  "b1-3": {
+    "briefing": [
+      { "id": "b13-b1", "speaker": "Bé Lan", "text": "Anh ơi, đi bên trái nhanh — em nghe tiếng lính!" },
+      { "id": "b13-b2", "speaker": "Minh", "text": "(Trên tường: ba vạch phấn chỉ sang phải…)" }
+    ],
+    "lan_wrong": [
+      { "id": "b13-l1", "speaker": "Bé Lan", "text": "Trái đi anh! Trái!" },
+      { "id": "b13-l2", "speaker": "Minh", "text": "Không. Phấn không nói dối." }
+    ],
+    "oracle_start": [
+      { "id": "b13-o1", "speaker": "Bé Lan", "text": "Trái đi anh! Trái! Em nghe tiếng lính kia!" },
+      { "id": "b13-o2", "speaker": "Minh", "text": "(Phấn ba vạch chỉ sang phải… tin tường, không tin sợ.)" }
+    ],
+    "oracle_used": [
+      { "id": "b13-o3", "speaker": "Bé Lan", "text": "Em… em sợ quá. Anh nhìn phấn giúp em." }
+    ],
+    "win": [
+      { "id": "b13-w1", "speaker": "Bé Lan", "text": "Em tưởng đường kia… may anh nhìn tường." },
+      { "id": "b13-w2", "speaker": "Minh", "text": "Trong hầm, tin dấu hiệu hơn tin tiếng sợ." }
+    ]
+  },
+  "fail_generic": {
+    "mine": "Mìn giấu dưới gỗ mốc. Một bước sai — không kịp quay đầu.",
+    "soldier": "Tiếng boot. Đèn pin quét ngang. Lính chặn đầu hầm.",
+    "collapse": "Trần gãy. Đất nuốt tiếng thở.",
+    "artillery": "Ánh chớp qua khe trần. Hầm giả — pháo đã ngắm từ trên.",
+    "decoy_path": "Ngõ cụt. Quay lại — nhưng đồng hồ không chờ.",
+    "timeout": "Hết thời gian. Hầm không thương xót người do dự."
+  }
+}

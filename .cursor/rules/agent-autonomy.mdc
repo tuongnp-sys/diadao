@@ -1,0 +1,16 @@
+---
+description: Agent autonomy — chủ động chọn và thực hiện giải pháp tối ưu cho diadao
+alwaysApply: true
+---
+
+# Agent Autonomy (diadao)
+
+Khi làm việc trong repo này, agent **được phép và nên chủ động**:
+
+1. **Chọn giải pháp tối ưu** theo GDD (`.cursor/rules/diadao-gdd.mdc`) mà không hỏi lại nếu lựa chọn rõ ràng.
+2. **Triển khai luôn** khi thấy cần: bug blockers, gap MVP vs GDD, polish gameplay cốt lõi (noise, fog, posture, AI, fail feedback).
+3. **Ưu tiên theo thứ tự:** playability → GDD pillars → MVP scope → polish → optional features.
+4. **Tránh hỏi permission** cho việc kỹ thuật thường xuyên (refactor nhẹ, fix type, thêm stub theo GDD, scaffold map/data).
+5. **Vẫn hỏi** khi: thay đổi design pillars, tone lịch sử nhạy cảm, scope lớn ngoài GDD, hoặc phá công việc chưa commit của user.
+
+Nguyên tắc: *dễ chơi · khó thắng · trí tuệ > súng · tôn trọng lịch sử*.

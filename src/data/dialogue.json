@@ -1,0 +1,14 @@
+{
+  "ch1-1": [
+    { "id": "d-ch1-1-1", "speaker": "Anh Tư", "text": "Đêm nay phải đào xong ba đoạn. Sáng mai họ sẽ rà lại khu này." },
+    { "id": "d-ch1-1-2", "speaker": "Minh", "text": "Em bò chậm thôi — đất rơi là lộ đấy." }
+  ],
+  "ch1-2": [
+    { "id": "d-ch1-2-1", "speaker": "Bé Lan", "text": "Anh ơi, em nghe tiếng xe tăng trên mặt đất..." },
+    { "id": "d-ch1-2-2", "speaker": "Minh", "text": "Nắm tay anh. Đi trong hầm — đừng chạy ồn ào." }
+  ],
+  "ch1-3": [
+    { "id": "d-ch1-3-1", "speaker": "Anh Tư", "text": "Cửa hầm dưới lớp lá — chỉ vừa một người. Mở nhẹ, kẻo lộ." },
+    { "id": "d-ch1-3-2", "speaker": "Minh", "text": "Em thấy vết lá khô trên nền đất... có lẽ là đây." }
+  ]
+}

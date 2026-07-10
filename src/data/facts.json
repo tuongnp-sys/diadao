@@ -1,0 +1,51 @@
+[
+  {
+    "id": "fact-ch1-1",
+    "missionId": "ch1-1",
+    "title": "Hầm trú ẩn đầu tiên",
+    "body": "Từ khoảng 1946–1948, người dân Củ Chi bắt đầu đào các hầm nhỏ để ẩn náu khi quân Pháp càn quét. Đây là mầm mống của hệ thống địa đạo sau này.",
+    "readMoreSection": "§2"
+  },
+  {
+    "id": "fact-ch1-2",
+    "missionId": "ch1-2",
+    "title": "Càn quét",
+    "body": "Càn quét là chiến thuật lục soát vùng dân cư để tìm lực lượng kháng chiến. Hầm ngầm giúp người dân và du kích tránh được các đợt càn quét trên mặt đất.",
+    "readMoreSection": "§7"
+  },
+  {
+    "id": "fact-ch1-3",
+    "missionId": "ch1-3",
+    "title": "Cửa hầm ngụy trang",
+    "body": "Cửa vào địa đạo thường được che bằng gốc cây, bếp lò, chuồng heo hoặc thảm lá — chỉ vừa một người chui xuống.",
+    "readMoreSection": "§3.3"
+  },
+  {
+    "id": "fact-ch2-3",
+    "missionId": "ch2-3",
+    "title": "Bếp Hoàng Cầm",
+    "body": "Bếp Hoàng Cầm là kỹ thuật nấu ăn giúp khói lan tỏa dưới đất thay vì bốc thẳng lên, khó bị máy bay phát hiện.",
+    "readMoreSection": "§3.2"
+  },
+  {
+    "id": "fact-ch3-2",
+    "missionId": "ch3-2",
+    "title": "Tunnel rats",
+    "body": "Bên đối phương có đội binh sĩ chuyên chui vào địa đạo — được gọi là tunnel rats. Trong hầm hẹp, người quen đường thường có lợi thế.",
+    "readMoreSection": "§7"
+  },
+  {
+    "id": "fact-ch4-5",
+    "missionId": "ch4-5",
+    "title": "Tết Mậu Thân 1968",
+    "body": "Củ Chi là bàn đạp quan trọng hỗ trợ hướng đánh vào Sài Gòn trong chiến dịch Tết Mậu Thân 1968.",
+    "readMoreSection": "§3.5"
+  },
+  {
+    "id": "fact-ch5-epilogue",
+    "missionId": "ch5-epilogue",
+    "title": "Di tích hôm nay",
+    "body": "Sau 1975, địa đạo Củ Chi được bảo tồn tại khu Bến Dược và Bến Đình — nơi học sinh có thể đi thực tế để hiểu thêm về lịch sử.",
+    "readMoreSection": "§4"
+  }
+]
